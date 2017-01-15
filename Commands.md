@@ -67,7 +67,7 @@ Gets current information for slowmode
 ### Functionality ###
 Enables ratelimiting with a given second limit
 ### Parameters ###
-* limit - The maximum amount of time in which a user can send 3 messages
+* limit - The maximum amount of time (in seconds) in which a user can send 3 messages
 
 ## `disable ` ##
 ### Functionality ###
@@ -75,7 +75,7 @@ Disables ratelimiting
 
 ## `setlimit <limit> ` ##
 ### Functionality ###
-Sets the maximum amount of time in which a user can send 3 messages
+Sets the maximum amount of time (in seconds) in which a user can send 3 messages
 ### Parameters ###
 * limit - New limit
 

@@ -239,7 +239,7 @@ Returns "Pong!"
 ### Functionality ###
 Sets the mute role
 ### Parameters ###
-* role - 
+* role - Self-explanatory
 
 ## `addbypassrole | abp <role> ` ##
 ### Functionality ###
@@ -291,7 +291,7 @@ Disables the blacklist
 ### Functionality ###
 Sets the time to mute user for blacklist violations.
 ### Parameters ###
-* time - 
+* time - hh:mm:ss
 
 ## `status ` ##
 ### Functionality ###

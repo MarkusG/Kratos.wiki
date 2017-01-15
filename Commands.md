@@ -1,159 +1,306 @@
-__Usernote Module__
+# Format #
 
-* un add | + \<user\> \<content\> - Add a usernote  
- * user - User on which the note will be added  
- * content - Content of the note  
+Modules written here will be in the format `NAME Module - prefix`.
 
-* un get | \< \<user\> - Get all usernotes for a given user  
- * user - User for which to get notes  
+Commands written here will be in the format `command | alias | alias <required parameter> [optional parameter]`.
 
-* un get | \< \<id\> - Get a single usernote by ID  
- * id - Note ID  
+To properly call a command, you must type your bot's prefix, the module's prefix, and the command.
 
-* un remove | - \<id\> - Remove a usernote  
- * id - Note ID  
+Example: Bot's prefix is !, and you want to permanently ban someone. You would call `!mod pban @BadGuy#1234 being a bad guy`. Alternatively, you could call `!mod permaban @BadGuy#1234 being a bad guy` or any other of the command's aliases.
 
-* un clear | -- \<user\> - Clear all usernotes for a given user  
- * user - User on which to clear all notes  
+# Permissions #
 
-__Slowmode Module__
+Each command has a permission that is required for a user to invoke the command. These parameters take the format of `module.action`. More than one command can share a permission. For information about managing permissions, see the permissions module section.
 
-* sm enable \<interval\> - Enable slowmode with a given interval  
- * interval - Number of seconds a user must wait between sending messages  
+# Usernote Module - un #
 
-* sm disable - Disable slowmode  
+## `add | + <user> <content> ` ##
+### Functionality ###
+Add a usernote
+### Parameters ###
+* user - User on which the note will be added
+* content - Content of the note
 
-* sm status - Gets current information for slowmode  
+## `get | < <user> ` ##
+### Functionality ###
+Get all usernotes for a given user
+### Parameters ###
+* user - User for which to get notes
 
-__Ratelimit Module__
+## `get | < <id> ` ##
+### Functionality ###
+Get a single usernote by ID
+### Parameters ###
+* id - Note ID
 
-* rl enable \<limit\> - Enables ratelimiting with a given second limit  
- * limit - The maximum amount of time in which a user can send 3 messages  
+## `remove | - <id> ` ##
+### Functionality ###
+Remove a usernote
+### Parameters ###
+* id - Note ID
 
-* rl disable - Disables ratelimiting  
+## `clear | -- <user> ` ##
+### Functionality ###
+Clear all usernotes for a given user
+### Parameters ###
+* user - User on which to clear all notes
 
-* rl setlimit \<limit\> - Sets the maximum amount of time in which a user can send 3 messages  
- * limit - New limit  
+# Slowmode Module - sm #
 
-* rl setmutetime | rl mutetime \<timeInSeconds\> - Sets the time to mute for users who get ratelimited  
- * timeInSeconds - Mute time  
+## `enable <interval> ` ##
+### Functionality ###
+Enable slowmode with a given interval
+### Parameters ###
+* interval - Number of seconds a user must wait between sending messages
 
-* rl status - Gets current information for ratelimiting  
+## `disable ` ##
+### Functionality ###
+Disable slowmode
 
-__Permissions Module__
+## `status ` ##
+### Functionality ###
+Gets current information for slowmode
 
-* perms addperm | + \<role\> \<permission\> - Add a permission to a role.  
- * role - Role to which to add the permission  
- * permission - Permission to be added  
+# Ratelimit Module - rl #
 
-* perms removeperm | - \<role\> \<permission\> - Removes a permission from a role.  
- * role - Role from which to remove the permission  
- * permission - Permission to removed  
+## `enable <limit> ` ##
+### Functionality ###
+Enables ratelimiting with a given second limit
+### Parameters ###
+* limit - The maximum amount of time in which a user can send 3 messages
 
-* perms list \<role\> - Lists all permissions held by a role.  
- * role - Role for which to list permissions (can be given via role mention (@RoleName) or ID)  
+## `disable ` ##
+### Functionality ###
+Disables ratelimiting
 
-* perms listall - Lists all existing permissions.  
+## `setlimit <limit> ` ##
+### Functionality ###
+Sets the maximum amount of time in which a user can send 3 messages
+### Parameters ###
+* limit - New limit
 
-* perms saveconfig | save - Saves the current permission configuration  
+## `setmutetime | mutetime <timeInSeconds> ` ##
+### Functionality ###
+Sets the time to mute for users who get ratelimited
+### Parameters ###
+* timeInSeconds - Mute time
 
-* perms reloadconfig | reload - Reloads the permission configuration from config\permissions.json  
+## `status ` ##
+### Functionality ###
+Gets current information for ratelimiting
 
-__Moderation Module__
+# Permissions Module - perms #
 
-* mod pban | mod perm | mod perma | mod permban | mod permaban \<user\> \<reason\> [pruneDays] - Permanently bans a user from the server.  
- * user - The user to ban  
- * reason - Reason for ban  
- * pruneDays - Number of days for which to prune the user's messages (Optional, default 0)
+## `addperm | + <role> <permission> ` ##
+### Functionality ###
+Add a permission to a role.
+### Parameters ###
+* role - Role to which to add the permission
+* permission - Permission to be added
 
-* mod fban | mod force | mod forceban \<id\> [reason] - Bans a user from the server (the user does not have to be in the server)  
- * id - The ID to ban  
- * reason - Reason for ban (Optional)  
+## `removeperm | - <role> <permission> ` ##
+### Functionality ###
+Removes a permission from a role.
+### Parameters ###
+* role - Role from which to remove the permission
+* permission - Permission to removed
 
-* mod tban | mod temp | mod tempban \<user\> \<time\> \<reason\> [pruneDays] - Temporarily bans a user from the server.  
- * user - The user to ban  
- * time - The time to ban (hh:mm:ss)  
- * reason - Reason for ban  
- * pruneDays - Number of days for which to prune the user's messages (Optional, default 0)  
+## `list <role> ` ##
+### Functionality ###
+Lists all permissions held by a role.
+### Parameters ###
+* role - Role for which to list permissions
 
-* mod sban | mod soft | mod softban \<user\> \<reason\> [pruneDays] - Bans a user and immediately unbans them.  
- * user - The user to softban  
- * reason - Reason for softban  
- * pruneDays - Number of days for which to prune the user's messages (Optional; default 0)  
+## `listall ` ##
+### Functionality ###
+Lists all existing permissions.
 
-* mod mute \<user\> \<time\> \<reason\> - Mutes a user for a given amount of time.  
- * user - The user to mute  
- * time - The time to mute (hh:mm:ss)  
- * reason - Reason for muting  
+## `saveconfig | save ` ##
+### Functionality ###
+Saves the current permission configuration
 
-* mod clean \<num\> - Deletes a set number of messages from the channel, as well as the message calling the command.  
- * num - The number of messages to delete. (max 99)  
+## `reloadconfig | reload ` ##
+### Functionality ###
+Reloads the permission configuration from config\permissions.json
 
-__Miscellaneous Module__
+# Moderation Module - mod #
 
-* misc choose \<args\> - Randomly selects from a number of options  
- * args - A list of choices delimited by vertical bars (ex. "choice1 | choice2")  
+## `pban | perm | perma | permban | permaban <user> <reason> [pruneDays] ` ##
+### Functionality ###
+Permanently bans a user from the server.
+### Parameters ###
+* user - The user to ban
+* reason - Reason for ban
+* pruneDays - Number of days for which to prune the user's messages  (Optional; default 0)
 
-__Log Module__
+## `fban | force | forceban <id> [reason] ` ##
+### Functionality ###
+Bans a user from the server (the user does not have to be in the server)
+### Parameters ###
+* id - The ID to ban
+* reason - Reason for ban (Optional)
 
-* log modchannel \<channel\> - Set the mod log channel  
- * channel - Channel to which to set the mod log  
+## `tban | temp | tempban <user> <time> <reason> [pruneDays] ` ##
+### Functionality ###
+Temporarily bans a user from the server.
+### Parameters ###
+* user - The user to ban
+* time - The time to ban (hh:mm:ss)
+* reason - Reason for ban
+* pruneDays - Number of days for which to prune the user's messages (Optional; default 0)
 
-* log serverchannel \<channel\> - Set the server log channel  
- * channel - Channel to which to set the server log  
+## `sban | soft | softban <user> <reason> [pruneDays] ` ##
+### Functionality ###
+Bans a user and immediately unbans them.
+### Parameters ###
+* user - The user to softban
+* reason - Reason for softban
+* pruneDays - Number of days for which to prune the user's messages (Optional; default 0)
 
-* log serverlogactions - Returns which actions are currently logged in the server log channel  
+## `mute <user> <time> <reason> ` ##
+### Functionality ###
+Mutes a user for a given amount of time.
+### Parameters ###
+* user - The user to mute
+* time - The time to mute (hh:mm:ss)
+* reason - Reason for muting
 
-* log edits - Toggle logging message edits  
+## `clean <num> ` ##
+### Functionality ###
+Deletes a set number of messages from the channel, as well as the message calling the command.
+### Parameters ###
+* num - The number of messages to delete. (max 99)
 
-* log deletes - Toggle logging message deletes  
+# Miscellaneous Module - misc #
 
-* log joins - Toggle logging users joining  
+## `choose <args> ` ##
+### Functionality ###
+Randomly selects from a number of options
+### Parameters ###
+* args - A list of choices delimited by vertical bars (ex. "choice1 | choice2")
 
-* log leaves - Toggle logging users leaving  
+# Log Module - log #
 
-* log namechanges - Toggle logging users changing usernames  
+## `modchannel <channel> ` ##
+### Functionality ###
+Set the channel
+### Parameters ###
+* channel - Channel to which to set the log
 
-* log nickchanges - Toggle logging users changing nicknames  
+## `serverchannel <channel> ` ##
+### Functionality ###
+Set the server channel
+### Parameters ###
+* channel - Channel to which to set the server log
 
-__Core Module__
+## `serverlogactions ` ##
+### Functionality ###
+Returns which actions are currently logged in the server channel
 
-* core help - Returns a link to this page  
+## `edits ` ##
+### Functionality ###
+Toggle logging message edits
 
-* core ping - Returns "Pong!" as well as the bot's latency to Discord  
+## `deletes ` ##
+### Functionality ###
+Toggle logging message deletes
 
-* core setmuterole | core smr \<role\> - Sets the mute role  
- * role - Self-explanatory  
+## `joins ` ##
+### Functionality ###
+Toggle logging users joining
 
-* core addbypassrole | core abp \<role\> - Adds a role for which the bot will ignore active protection  
- * role - The role to add to the ignore list  
+## `leaves ` ##
+### Functionality ###
+Toggle logging users leaving
 
-* core removebypassrole | core rbp \<role\> - Removes a role for which the bot will ignore active protection  
- * role - The role to remove from the ignore list  
+## `namechanges ` ##
+### Functionality ###
+Toggle logging users changing usernames
 
-* core listbypassroles | core lbp - Lists all the roles for which the bot will ignore active protection  
+## `nickchanges ` ##
+### Functionality ###
+Toggle logging users changing nicknames
 
-* core info - Returns general information about the bot  
+# Core Module - core #
 
-__Blacklist Module__
+## `help ` ##
+### Functionality ###
+Displays this help message
 
-* bl add | bl + \<phrase\> - Adds a phrase to the blacklist  
- * phrase - The phrase to be added to the blacklist  
+## `gendocs ` ##
+### Functionality ###
+Displays this help message
 
-* bl remove | bl - \<phrase\> - Removes a phrase from the blacklist  
- * phrase - The phrase to be removed from the blacklist  
+## `ping ` ##
+### Functionality ###
+Returns "Pong!"
 
-* bl list | bl l - Lists all entries in the blacklist  
+## `setmuterole | smr <role> ` ##
+### Functionality ###
+Sets the mute role
+### Parameters ###
+* role - 
 
-* bl enable | bl e - Enables the blacklist  
+## `addbypassrole | abp <role> ` ##
+### Functionality ###
+Adds a role for which the bot will ignore active protection
+### Parameters ###
+* role - The role to add to the ignore list
 
-* bl disable | bl d - Disables the blacklist  
+## `removebypassrole | rbp <role> ` ##
+### Functionality ###
+Removes a role for which the bot will ignore active protection
+### Parameters ###
+* role - The role to remove from the ignore list
 
-* bl mutetime | bl mt \<time\> - Sets the time to mute for for blacklist violations.  
- * time -  Time for which to mute users who violate the blacklist
+## `listbypassroles | lbp ` ##
+### Functionality ###
+Lists all the roles for which the bot will ignore active protection
 
-* bl status - Gets current information for the blacklist  
+## `info ` ##
+### Functionality ###
+Returns general information about the bot
 
-* bl saveconfig | bl sc - Save the current configuration of the blacklist, including the list itself  
+# Blacklist Module - bl #
 
-* bl reloadconfig | bl rc - Reloads the configuration of the blacklist, including the list itself, from config\blacklist.json  
+## `add | + <phrase> ` ##
+### Functionality ###
+Adds a phrase to the blacklist
+### Parameters ###
+* phrase - The phrase to be added to the blacklist
+
+## `remove | - <phrase> ` ##
+### Functionality ###
+Removes a phrase from the blacklist
+### Parameters ###
+* phrase - The phrase to be removed from the blacklist
+
+## `list | l ` ##
+### Functionality ###
+Lists all entries in the blacklist
+
+## `enable | e ` ##
+### Functionality ###
+Enables the blacklist
+
+## `disable | d ` ##
+### Functionality ###
+Disables the blacklist
+
+## `mutetime | mt <time> ` ##
+### Functionality ###
+Sets the time to mute user for blacklist violations.
+### Parameters ###
+* time - 
+
+## `status ` ##
+### Functionality ###
+Gets current information for the blacklist
+
+## `saveconfig | sc ` ##
+### Functionality ###
+Save the current configuration of the blacklist, including the list itself
+
+## `reloadconfig | rc ` ##
+### Functionality ###
+Reloads the configuration of the blacklist, including the list itself, from config\blacklist.json

@@ -235,6 +235,23 @@ Displays this help message
 ### Functionality ###
 Returns "Pong!"
 
+## `avatar ` ##
+### Functionality ###
+Sets the bot's avatar.
+### Parameters ###
+* content - A direct image link to the bot's new avatar.
+### Notes ###
+TODO put ratelimit here
+
+
+## `username ` ##
+### Functionality ###
+Sets the bot's username.
+### Parameters ###
+* content - The bot's new username
+### Notes ###
+Can only be used twice per hour.
+
 ## `setmuterole | smr <role> ` ##
 ### Functionality ###
 Sets the mute role

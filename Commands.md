@@ -240,6 +240,7 @@ Returns "Pong!"
 Sets the bot's avatar.
 ### Parameters ###
 * content - A direct image link to the bot's new avatar.
+
 ### Notes ###
 TODO put ratelimit here
 
@@ -249,6 +250,7 @@ TODO put ratelimit here
 Sets the bot's username.
 ### Parameters ###
 * content - The bot's new username
+
 ### Notes ###
 Can only be used twice per hour.
 

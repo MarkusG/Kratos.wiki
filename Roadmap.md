@@ -8,3 +8,4 @@
 
 * Web interface
 * Plugin support
+* Google Docs integration

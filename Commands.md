@@ -160,6 +160,12 @@ Disconnects and shuts down the bot
 ### Permission ###
 `core.shutdown`
 
+## ` help ` ##
+### Functionality ###
+Displays this help page
+### Permission ###
+`core.help`
+
 # Info Module - info #
 
 ## ` user <user> ` ##
@@ -206,18 +212,20 @@ Toggle logging of user alias changes (nicknames/usernames)
 ## ` ping ` ##
 ### Functionality ###
 Returns "Pong!" and the bot's latency to Discord
+### Permission ###
+`info.ping`
 
 ## ` bot ` ##
 ### Functionality ###
 Returns general information about the bot
+### Permission ###
+`info.bot`
 
 ## ` roles ` ##
 ### Functionality ###
 Get role information for all roles on the server
-
-## ` help ` ##
-### Functionality ###
-Displays this help page
+### Permission ###
+`info.roles`
 
 # Log Module - log #
 

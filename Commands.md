@@ -86,7 +86,7 @@ Reloads the configuration of the blacklist, including the list itself, from conf
 ### Permission ###
 `blacklist.admin`
 
-# Core Module - core #
+# Core Module -  #
 
 ## ` gendocs ` ##
 ### Functionality ###
@@ -170,6 +170,26 @@ Get information about a user
 
 ### Permission ###
 `info.user`
+
+## ` records <type> <user> ` ##
+### Functionality ###
+Get records for a user
+### Parameters ###
+* type - The type of records to get (mutes, temps, permas)
+* user - Target user
+
+### Permission ###
+`info.records`
+
+## ` records <type> <key> ` ##
+### Functionality ###
+Get info for a specific record
+### Parameters ###
+* type - Record type (mutes. temps, perms)
+* key - Record key
+
+### Permission ###
+`info.records`
 
 ## ` server ` ##
 ### Functionality ###
@@ -273,7 +293,7 @@ Toggle logging of bans
 ### Permission ###
 `log.manage`
 
-# Miscellaneous Module - misc #
+# Miscellaneous Module -  #
 
 ## ` choose <args> ` ##
 ### Functionality ###
@@ -282,7 +302,16 @@ Randomly selects from a number of options
 * args - A list of choices delimited by vertical bars (ex. "choice1 | choice2")
 
 
-# Moderation Module - mod #
+## ` welcome [message] ` ##
+### Functionality ###
+Configure automatic welcome messages
+### Parameters ###
+* message - Welcome message (leave blank to disable) (Optional)
+
+### Permission ###
+`misc.welcome`
+
+# Moderation Module -  #
 
 ## ` pban | perm | perma | permban | permaban <user> <reason> [pruneDays] ` ##
 ### Functionality ###
@@ -350,14 +379,33 @@ Mutes a user for a given amount of time.
 ### Permission ###
 `mod.mute`
 
-## ` clean <num> ` ##
+## ` unmute <user> ` ##
+### Functionality ###
+Unmutes a user
+### Parameters ###
+* user - The user to unmute
+
+### Permission ###
+`mod.mute`
+
+## ` clean <amount> ` ##
 ### Functionality ###
 Deletes a set number of messages from the channel, as well as the message calling the command.
 ### Parameters ###
-* num - The number of messages to delete. (max 99)
+* amount - The number of messages to delete
 
 ### Permission ###
 `mod.clean`
+
+## ` config <setting> [value] ` ##
+### Functionality ###
+Configure moderation-related features.
+### Parameters ###
+* setting - The setting you want to edit
+* value - The new value for the setting (Optional)
+
+### Permission ###
+`mod.config`
 
 # Permissions Module - perms #
 

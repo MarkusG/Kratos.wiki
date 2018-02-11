@@ -309,6 +309,8 @@ Randomly selects from a number of options
 ### Parameters ###
 * args - A list of choices delimited by vertical bars (ex. "choice1 | choice2")
 
+### Permission ###
+`misc.choose`
 
 ## ` welcome [message] ` ##
 ### Functionality ###
@@ -587,7 +589,7 @@ Get metadata for a tag.
 * key - The tag for which to get metadata
 
 ### Permission ###
-`tag.view`
+`tag.info`
 
 # Usernote Module - un #
 
